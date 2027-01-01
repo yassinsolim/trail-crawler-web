@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Trail Crawler: 4×4 Suspension Lab</title>
+<meta name="description" content="Drive three off-road rigs with real springs, open and locked differentials, low range and a winch over three courses, in the browser.">
+<meta name="theme-color" content="#1b1613">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body>
+<canvas id="view" aria-label="3D view of the rig and course"></canvas>
+
+<div id="hud" hidden>
+  <section id="trip">
+    <p id="course"></p>
+    <p id="gates"><b id="gate-n">0</b><span> / <i id="gate-of">10</i> gates</span></p>
+    <ol id="pips" aria-hidden="true"></ol>
+    <p id="clock">0:00.0</p>
+  </section>
+  <nav id="tools">
+    <output id="fps" title="Frames per second"></output>
+    <button data-act="tune" aria-controls="tuning">Tune</button>
+    <button data-act="camera">Camera</button>
+    <button data-act="photo">Photo</button>
+    <button data-act="mute" id="mute">Sound on</button>
+    <button data-act="pause">Menu</button>
+  </nav>
+  <aside id="tuning" hidden>
+    <h2>Suspension</h2>
+    <div id="sliders"></div>
+    <button id="stock">Back to stock</button>
+    <h2>Obstacles</h2>
+    <div id="spots"></div>
+  </aside>
+  <p id="hint" role="status"></p>
+  <section id="plan" aria-label="Wheel travel and drivetrain"></section>
+  <section id="dash">
+    <p id="speed"><b id="kmh">0</b><span>km/h</span></p>
+    <div id="revs"><i id="rev"></i></div>
+    <p id="gear"></p>
+    <div id="modes" role="group" aria-label="Drive mode"></div>
+    <div id="switches">
+      <button id="lock-f" aria-pressed="false">Front lock</button>
+      <button id="lock-r" aria-pressed="false">Rear lock</button>
+      <button id="winch" aria-pressed="false">Winch</button>
+    </div>
+  </section>
+  <section id="tilt" aria-label="Pitch and roll"></section>
+  <div id="touch">
+    <div id="t-steer"><button data-steer="-1" aria-label="Steer left">◀</button><button data-steer="1" aria-label="Steer right">▶</button></div>
+    <div id="t-keys"><button data-act="locks">Lock</button><button data-act="mode">Gear</button><button data-act="winch">Winch</button><button data-act="reset">Reset</button></div>
+    <div id="t-drive"><button data-drive="-1" id="t-brake">Brake</button><button data-drive="1" id="t-gas">Gas</button></div>
+  </div>
+</div>
+
+<div id="photo" hidden>
+  <p>Drag to orbit, scroll or pinch to zoom</p>
+  <button id="photo-save">Save picture</button>
+  <button data-act="photo">Back to driving</button>
+</div>
+
+<main id="menu">
+  <div id="sheet">
+    <h1>Trail Crawler</h1>
+    <p id="sub">4×4 suspension lab</p>
+    <h2 id="h-rig">Rig</h2>
+    <div id="rigs" role="group" aria-labelledby="h-rig"></div>
+    <h2 id="h-course">Course</h2>
+    <div id="courses" role="group" aria-labelledby="h-course"></div>
+    <div id="go"><button id="start">Drive</button><button id="resume" hidden>Resume</button></div>
+    <dl id="keys">
+      <div><dt>W A S D</dt><dd>drive</dd></div><div><dt>Space</dt><dd>brake</dd></div><div><dt>L</dt><dd>diff locks</dd></div><div><dt>G</dt><dd>2WD, 4H, 4L</dd></div>
+      <div><dt>E</dt><dd>winch</dd></div><div><dt>C</dt><dd>camera</dd></div><div><dt>V</dt><dd>next wheel</dd></div><div><dt>R</dt><dd>recover</dd></div><div><dt>T</dt><dd>tuning</dd></div><div><dt>P</dt><dd>photo</dd></div>
+    </dl>
+  </div>
+</main>
+<div id="finish" role="dialog" aria-labelledby="f-title" hidden>
+  <h2 id="f-title">Trail complete</h2>
+  <p id="f-time"></p>
+  <p id="f-note"></p>
+  <button id="f-again">Drive it again</button>
+  <button id="f-menu">Menu</button>
+</div>
+<div id="busy" role="status">Building the trail</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
