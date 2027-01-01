@@ -1,0 +1,27 @@
+{
+  "name": "trail-crawler-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "4x4 suspension lab in the browser: articulated coilovers, open and locked differentials, low range, a recovery winch and three off-road courses.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "e2e": "node e2e/verify.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^6.0.3",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
